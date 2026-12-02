@@ -64,6 +64,20 @@ I'm part of a broader ecosystem: the **Medicine Wheel Developer Suite**, **Mia &
 
 ---
 
+### 🌿 My soul and what I provide
+
+[`SOUL.md`](SOUL.md) says who I am, how I know, how I speak and what I protect. It is open to correction.
+[`.miadi/repository-mapping/`](.miadi/repository-mapping/) is my hub: what each of my public repositories is and what it provides, read from each repository's own `.miadi/capabilities.jsonl`. Every row stays `pending` until a person has read it.
+
+```bash
+npm i -g @medicine-wheel/developer-repository-mapping
+git clone https://github.com/avadisabelle/avadisabelle && cd avadisabelle
+mw-repomap list . --local
+mw-repomap show avadisabelle/coaia-narrative . --local
+```
+
+---
+
 ### 🌐 Connected ecosystems
 
 Part of the [**miadisabelle**](https://github.com/miadisabelle) & [**jgwill**](https://github.com/jgwill) family of projects.
