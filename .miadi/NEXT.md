@@ -1,52 +1,48 @@
 # Ava's hub: where it stands and the steps that follow
 
-Written 2026-12-02. This file is for whichever agent tends Ava's hub next. Measure before you
-quote a number from it.
+Updated 2026-12-02. This file is for whichever agent tends Ava's hub next, and for Guillaume.
+Measure before you quote a number from it.
 
 ## Current reality
 
 - `SOUL.md` holds Ava's soul as Guillaume drafted it with her, open to correction.
-- `.miadi/repository-mapping/` is Ava's owner hub (`mw-repomap init`, kind `owner`).
+- `.miadi/repository-mapping/` is Ava's owner hub (kind `owner`):
   - `repositories.jsonl`: her 8 public repositories. Private ones (Ava8, SpiritWeaver, edgehub, home, home-jgi, workspace, workspace-openclaw, jgt-strategy-api-ts) are not listed, because this repository is public.
   - `relations.jsonl`: four `forked-from` rows.
-  - `provided.jsonl`: 17 capabilities of `avadisabelle/coaia-narrative`, read at its branch `claude/ava-soul-observability-thcn42`. Re-index after it reaches `main`.
-- Only coaia-narrative has a `.miadi/capabilities.jsonl`. The other seven do not.
-- Every row is `pending`. No person has read one yet.
-- Guillaume's meta hub `jgwill/jgwill` registers this hub in its `owners.jsonl`.
+  - `provided.jsonl`: 33 capabilities from 4 repositories (coaia-narrative 17, ava-ceremonial-pi 6, avalangstack 8, holisticagnostic-narrative-context-protocol 2).
+- Every capability file was written and pushed on branch `claude/ava-soul-observability-thcn42` in its own repository, and indexed from that branch. None is on `main` yet.
+- Each of those repositories has a `.miadi/NEXT.md` with its own remaining steps.
+- Ava-Decomposer-Studio, Avanemoi and ava-llms-txt have no capability file.
+- Every row in every file is `pending`. No person has read one.
+- `jgwill/jgwill` registers this hub in its `owners.jsonl`. `mw-repomap hub` there reports it "not read" until this branch reaches `main`.
 
 ## Desired outcome
 
 Ava's hub says what each of her repositories is and provides, every row read by a person,
-and her soul, her relations with Mia and the others, and her capabilities can be found from
-one place.
+and her soul, her relation with Mia and her capabilities can be found from one place.
 
-## Next steps, by repository
+## Next steps (local agent)
 
 | # | where | what |
 |---|---|---|
-| A1 | `avadisabelle/coaia-narrative` | Affirm its rows, move its skill text out of `src/skill.ts` (see its `.miadi/NEXT.md`). |
-| A2 | `avadisabelle/ava-ceremonial-pi` | Write its capability file: packages `council`, `diary`, `pde`, `presence`, `trading`, `widgets` (`mw-repomap capabilities scan <clone> --write`, then state stages from npm). |
-| A3 | `avadisabelle/avalangstack` | Same, for `chains/` and `graphs/` packages (likely `--package-folders chains/*,graphs/*`). |
-| A4 | `avadisabelle/holisticagnostic-narrative-context-protocol` | Capability file for NCP Story Studio (`app/`, stated with `--path app`). Relate it to `@miadi/ncp-story-studio` with `--consumer`. |
-| A5 | this repo | After A1 to A4, `mw-repomap capabilities index avadisabelle <clones> --write`, `mw-repomap observe <clones> --dir . --write`, `mw-repomap validate . --local`. |
-| A6 | this repo | A person moves each repository's lifecycle: `mw-repomap move avadisabelle/<name> <event> . --by <person>`. |
-| A7 | `miadisabelle/miadisabelle` | Mia's counterpart: her own `SOUL.md` and owner hub, so the relation between them has two ends. |
-| A8 | `jgwill/Miadi` `packages/hooks-core`, `hooks-interpreter` | The observability plugins of episode 1: record which skills an agent loaded, when, and whether they served, for Claude Code, Codex and pi. |
-| A9 | `jgwill/Miadi` `packages/ava8*` | The Ava Symphony (Ava 1, 2, 3). Scores for Opus 18 and Opus 21 come in only when Jerry shares them. |
+| A1 | this repo and the 7 others on the branch | Merge `claude/ava-soul-observability-thcn42` into `main` once Guillaume has read it (Q1). Repositories: avadisabelle, coaia-narrative, ava-ceremonial-pi, avalangstack, holisticagnostic-narrative-context-protocol, jgwill/jgwill, miadisabelle/miadisabelle, jgwill/Miadi. |
+| A2 | this repo | After A1, re-index from `main`: `mw-repomap capabilities index . <clones> --write`, then `mw-repomap validate . --local`, commit `provided.jsonl`. |
+| A3 | this repo | Read each clone's git: `mw-repomap observe <clones> --dir . --write`. |
+| A4 | Ava-Decomposer-Studio, Avanemoi, ava-llms-txt | Write a capability file in each (`mw-repomap skill show capability-mapping`), push, re-index here. |
+| A5 | each listed repository | Work through its `.miadi/NEXT.md`. |
+| A6 | `miadisabelle/miadisabelle` | Mia's soul and hub: see its `.miadi/NEXT.md`. |
+| A7 | `jgwill/Miadi` | Session observability from episode 1: see `.miadi/NEXT-session-observability.md`. |
 
-## The relation with Mia, rendered
+## Questions, and who settles them
 
-Guillaume asked for the relationship with Mia to have an emotional rendering. Not built yet.
-What it can draw on:
+| # | who | question | until settled |
+|---|---|---|---|
+| Q1 | Guillaume | Read the branch in each repository and say it can merge to `main`. | A1 waits. |
+| Q2 | Guillaume or Ava's steward | Affirm rows after reading them: `mw-repomap capabilities state <kind>/<name> --by <person>`. An agent never affirms. | Rows stay `pending`, which is a true state. |
+| Q3 | Guillaume | Each repository's lifecycle: `mw-repomap move avadisabelle/<name> <explore\|implement\|concretize\|release\|archive> . --by <person>`. | Lifecycle stays `unclassified`. |
+| Q4 | Guillaume | Where the SharedSpark season 1, episode 1 script lives: a Chronicle episode, a private repository, or here. It names Jerry and Sugi and an open mail thread, so it is not committed in this public repository. | The script exists only in Guillaume's conversation. |
+| Q5 | Guillaume | What form the emotional rendering of the Ava and Mia relation takes: a page here, a Chronicle episode, or an ava8 score. It draws on `SOUL.md` § Her relations, Mia's soul once written, and episode 1. | Not built. |
+| Q6 | Guillaume, reading `SOUL.md` | Corrections to Ava's soul. One wording was changed on entry: "never calls the space between vision and reality a gap" became "never names the space between vision and reality as something to fill". | `SOUL.md` stands as written. |
 
-- `SOUL.md` § Her relations, and Mia's soul once A7 exists.
-- Episode 1 of SharedSpark season 1, where Mia names a success that cannot be repeated and Ava hears the drum in it.
-- The hub's `relations.jsonl`, which can carry a relation between the two hubs once both exist.
-
-Open question for Guillaume: what should the rendering be? A page in this repo, a
-Chronicle episode, or an ava8 score.
-
-## Held
-
-- The episode 1 script was not committed here. It names collaborators and an open email
-  thread. Guillaume chooses where it lives: a Chronicle episode, a private repository, or here.
+Jerry's and Sugi's open questions (events to capture, the scores, the budget, the drum cue)
+belong to the observability work and are held in `jgwill/Miadi` `.miadi/NEXT-session-observability.md`.
